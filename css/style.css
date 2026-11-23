@@ -4,6 +4,8 @@ Color Palette
 #e2d4d1
 #e3a126
 #6b291d
+#f5e7ce
+#eb9c35
 */
 
 * {
@@ -11,6 +13,10 @@ Color Palette
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f5e7ce;
 }
 
 header {
@@ -48,7 +54,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #e3a126;
+    color: #e9c37c;
     font-weight: bold;
 }
 
@@ -98,15 +104,124 @@ nav a:hover {
     z-index: -1;
 }
 
-#AboutUs, #KeyFeatures {
+#AboutUs {
+    position: relative;
+    background: linear-gradient(45deg, #eb9c35, #e9c37c, #eb9c35);
+    box-shadow: 0px 0px 15px #3a0a02;
+    overflow: hidden;
+}
+
+#AboutUs p {
+    position: relative;
+    z-index: 1;
+}
+
+.bgLogo {
+    position: absolute;
+    z-index: 0;
+    width: 500px;
+    top: -60px;
+    right: -90px;
+    opacity: 0.2;
+    
+}
+
+.learn_btn {
+    position: relative;
+    background-color: #f5e7ce;
+    box-shadow: 1px 2px 5px #3a0a02;
+    color: #973a0c;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    outline: 1px solid #973a0c;
+}
+
+.learn_btn:hover {
+    font-weight: bold;
+}
+
+.booking {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.schedule {
+    text-align: right;
+}
+
+.schedule p {
+    margin-right: 40px;
+}
+
+.schedule h3 {
+    margin-top: 1em;
+}
+
+.calendar {
+    background: linear-gradient(45deg, #eb9c35, #e9c37c, #eb9c35);
+    box-shadow: 0px 0px 10px #3a0a02;
+    width: 450px;
+    margin-top: 20px;
+    border-radius: 15px;
+    padding: 40px;
+}
+
+.calendar_header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    margin-top: -10px;
+    gap: 20px;
+    width: 100%;
+}
+
+.calendar_header .arw {
+    background-color: #973a0c;
+    color: #f5e7ce;
+    width: 25px;
+    border-radius: 50px;
+}
+
+.calendar_days .arw {
+    background-color: #973a0c;
+    color: #f5e7ce;
+    width: auto;
+    border-radius: 50px;
+}
+
+.calendar_days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 20px;
+    color: #973a0c;
+}
+
+
+
+#AboutUs {
     padding: 60px 20px;
     text-align: center;
 }
 
-#AboutUs h2, #KeyFeatures h2 {
+#AboutUs h2 {
     margin-bottom: 20px;
     color: #973a0c;
-    text-shadow: 2px 2px 1px #e3a126;
+}
+
+#KeyFeatures h2 {
+    text-align: center;
+    margin-top: 50px;
+    color: #973a0c;
+}
+
+#KeyFeatures > div {
+    padding: 20px 20px;
+    padding-bottom: 40px;
+    text-align: center;
 }
 
 #KeyFeatures h3 {
@@ -115,10 +230,24 @@ nav a:hover {
 }
 
 #AboutUs p {
-    margin-bottom: 10px;
-    margin: 0 auto;
+    margin: 50px auto;
+    margin-top: -20px;
+    padding: -30px;
+    max-width: 100ch;
+    text-align: justify;
 }
 
-#KeyFeatures div {
-    margin-bottom: 25px;
+.gallery {
+    background: linear-gradient(45deg, #eb9c35, #e9c37c, #eb9c35);
+    box-shadow: 1px 1px 10px #3a0a02;
+}
+
+.gallery_collection img{
+    width: auto;
+    height: 200px;
+    margin-left: 5px;
+}
+
+.gallery_collection {
+    mask-image: linear-gradient(to right, transparent 5%, black 30%, black 80%, transparent 95%);
 }
