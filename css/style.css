@@ -2054,7 +2054,10 @@ address a {
 }
 
 /* ---------- side navigation adjustments of the product list ---------- */
-.menu-btn { display: none; }
+@media (min-width: 769px) {
+    .menu-btn { display: none; }
+}
+
 @media (max-width: 768px) {
 
     #sideNav {
