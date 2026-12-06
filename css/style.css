@@ -6,6 +6,8 @@ Color Palette
 #6b291d
 #f5e7ce
 #eb9c35
+#f5e7ce
+#eb9c35
 */
 
 * {
@@ -58,6 +60,7 @@ nav a {
 }
 
 nav a:hover {
+    color: #e9c37c;
     color: #e9c37c;
     font-weight: bold;
 }
