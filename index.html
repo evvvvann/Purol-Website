@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
     <title>HulamCam</title>
     <!-- fonts based on my previous practice -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +16,10 @@
         <img id="Logo" src="images/HulamCam Logo.png" alt="HulamCam Logo">
         <nav> <!-- This part didn't follow what is written in the proposal, I adjusted it a little to make it concise -->
             <a href="#">Home</a>
-            <a href="#">Book</a>
-            <a href="#">Schedule</a>
-            <a href="#">Price List</a>
-            <a href="#">Support</a>
+            <a href="#Offer">Price List</a>
+            <a href="#BookSched">Book&Timeline</a>
+            <a href="#Gallery">Gallery</a>
+            <a id="inq-btn" href="#Inquiry">Inquiry</a>
         </nav>
     </header>
 
@@ -29,54 +30,233 @@
             <h1>HulamCam</h1>
             <p>HulamCam is a business presence focused on photography and film production, producing quality outputs.</p>
             <p><strong>Quality Photos, Lasting Memory!</strong></p>
-            <a href="#" class="btn">Get Started!</a>
+            <a href="#AboutUs" class="btn">Get Started!</a>
             <img class="bg" src="images/main bg.png" alt="Main Background">
         </section>
 
+        <script>
+            const bg = document.querySelector(".bg");
+            const headline = document.querySelector("#headline");
+
+            window.addEventListener("scroll", () => {
+                const sectionTop = headline.getBoundingClientRect().top;
+                bg.style.transform = `translateY(${-sectionTop * 0.25}px)`;
+            });
+        </script>
+
         <!-- About Section-->
-        <section id="AboutUs">
-            <h2>Learn More About Us</h2>
+        <section class="allaboutus">
+            <div id="AboutUs">
+            <p class="abtus">About Us</pp>
             <p>HulamCam is a business presence focused on photography and film production,
 producing quality outputs. It officially launched its Facebook page on August 8, 2026.
 Although it is a relatively new business, this did not hinder its performance. In just 3 months,
 they completed numerous successful transactions. Moreover, aside from offering
 photography and film outputs, they also rent their cameras. Therefore, clients have the
 choice to avail different services based on their needs.</p>
+            <!-- <a href="https://www.facebook.com/profile.php?id=61592837828813" target="_blank" class="learn_btn">Discover More</a> -->
+            <div id="Socials">
+                <div id="fbLogo">
+                    <a href="https://www.facebook.com/profile.php?id=61592837828813" target="_blank" rel="HulamCam Facebook">
+                        <img src="images/fb.png" alt="HulamCam FB">
+                    </a>
+                </div>
+                <div id="igLogo">
+                    <a href="#" target="_blank" rel="HulamCam Instagram">
+                        <img src="images/ig.png" alt="HulamCam IG">
+                    </a>
+                </div>
+                <div id="xLogo">
+                    <a href="#" target="_blank" rel="HulamCam X">
+                        <img src="images/x.png" alt="HulamCam X">
+                    </a>
+                </div>
+                <div id="mailLogo">
+                    <a href="#" target="_blank" rel="HulamCam Email">
+                        <img src="images/mail.png" alt="HulamCam Email">
+                    </a>
+                </div>
+            </div>
+            <img class="bgLogo" src="images/HulamCam Logo.png" alt="HulamCam Logo">
+            </div>
+            <img class="aboutIMG" src="images/aboutIMG.png">
         </section>
 
-        <!-- Key Features Section-->
-        <section id="KeyFeatures">
-            <h2>Key Features</h2>
-            <div>
-                <h3>Price Checklist</h3>
-                <p>To make it easier for the clients to view the lists of prices for each service offered.</p>
-            </div>
-            <div>
-                <h3>Timeline</h3>
-                <p>To enable clients to check the availability of the services.</p>
-            </div>
-            <div>
-                <h3>Booking</h3>
-                <p>To have a centralized booking system without messaging the Facebook page of the owner.</p>
-            </div>
-            <div>
-                <h3>Gallery</h3>
-                <p>To reflect the quality output of the business and display the skills of the business employees.</p>
-            </div>
-            <div>
-                <h3>Inquiry Page</h3>
-                <p>To achieve a centralized inquiry system.</p>
+    
+        <section id="Offer">
+            <img class="star" src="images/star.png">
+            <p>What We Offer</p>
+            <div id="offering">
+                <div class="box box1">
+                    <p>Videography</p>
+                    <a href="product.html#vid" class="viewmore">View More</a>
+                    <img class="pic film" src="images/cenimatog.png">
+                </div>
+                <div class="box box2">
+                    <p>Photography</p>
+                    <a href="product.html#List" class="viewmore">View More</a>
+                    <img class="pic dslr" src="images/photog.png">
+                </div>
+                <div class="box box3">
+                    <p>Gear Renting</p>
+                    <a href="product.html#gear" class="viewmore">View More</a>
+                    <img class="pic rent" src="images/rent cam.png">
+                </div>
             </div>
         </section>
+
+        <section id="transition"></section>
+
+        <section id="BookSched">
+            <p>Timeline & Booking</p>
+            <div class="booking">
+                <div class="calendar">
+                    <div class="calendar_header">
+                        <h4 class="arw" id="prevMonth">&lt;</h4>
+                        <h4 id="monthLabel"></h4>
+                        <h4 class="arw" id="nextMonth">&gt;</h4>
+                    </div>
+                    
+                    <div class="calendar_days" id="calendarDays">
+                        <h5>Sun</h5>
+                        <h5>Mon</h5>
+                        <h5>Tue</h5>
+                        <h5>Wed</h5>
+                        <h5>Thu</h5>
+                        <h5>Fri</h5>
+                        <h5>Sat</h5>
+                    </div>
+                </div>
+
+                <div class="details" id="details"></div>
+
+                <div class="all_schedules">
+                    <h3>All Schedules</h3>
+                    <div class="all_list" id="allSchedules"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking form popup -->
+        <div class="modal" id="bookingModal" hidden>
+            <form class="modal_box" id="bookingForm">
+                <h3>Book a Schedule</h3>
+                <p id="modalDate"></p>
+
+                <label for="clientName">Name</label>
+                <input type="text" id="clientName" required maxlength="40">
+
+                <span id="serviceLabel">Service</span>
+                <div class="service_options" role="radiogroup" aria-labelledby="serviceLabel">
+                    <input type="radio" name="service" id="svcPhoto" value="Photoshoot" checked>
+                    <label for="svcPhoto">Photoshoot</label>
+
+                    <input type="radio" name="service" id="svcCine" value="Cinematography">
+                    <label for="svcCine">Cinematography</label>
+
+                    <input type="radio" name="service" id="svcRent" value="Camera Rent">
+                    <label for="svcRent">Camera Rent</label>
+                </div>
+
+                <label for="bookingTime">Time</label>
+                <input type="time" id="bookingTime" required>
+
+                <!-- shown only when the service is Camera Rent -->
+                <div id="rentalFields" hidden>
+                    <p id="rentalSummary" class="rental_summary"></p>
+                    <p id="rentalError" class="rental_error" hidden>Please select at least one item.</p>
+                </div>
+
+                <div class="modal_buttons">
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="submit">Book</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Equipment popup -->
+        <div class="modal" id="gearModal" hidden>
+            <div class="modal_box gear_box">
+                <h3>Choose Equipment</h3>
+
+                <label for="rentDays">Number of days</label>
+                <input type="number" id="rentDays" min="1" max="30" value="1">
+
+                <div id="rentalList" class="rental_list"></div>
+                <p id="rentalTotal" class="rental_total"></p>
+
+                <div class="modal_buttons">
+                    <button type="button" id="gearClear">Clear</button>
+                    <button type="button" id="gearDone" class="done_btn">Done</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel confirmation popup -->
+        <div class="modal" id="confirmModal" hidden>
+            <div class="modal_box">
+                <h3>Cancel Schedule</h3>
+                <p id="confirmText"></p>
+                <div class="modal_buttons">
+                    <button type="button" id="confirmNo">Keep it</button>
+                    <button type="button" id="confirmYes" class="danger_btn">Yes, cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <section id="Gallery">
+            <div class="gallery_text">
+                <h2>Gallery</h2>
+                <p>The museum of collection. Images that display not just perfection but also story. Each photo is created with care and crafted with passion.</p>
+            </div>          
+            <div class="gallery-scene">
+                <div class="gallery-ring" style="--n: 12">
+                    <img class="gallery-card" src="images/gallery1.png" style="--i: 0"  alt="Gallery 1">
+                    <img class="gallery-card" src="images/gallery2.png" style="--i: 1"  alt="Gallery 2">
+                    <img class="gallery-card" src="images/gallery3.png" style="--i: 2"  alt="Gallery 3">
+                    <img class="gallery-card" src="images/gallery4.png" style="--i: 3"  alt="Gallery 4">
+                    <img class="gallery-card" src="images/gallery5.png" style="--i: 4"  alt="Gallery 5">
+                    <img class="gallery-card" src="images/gallery6.png" style="--i: 5"  alt="Gallery 6">
+                    <img class="gallery-card" src="images/gallery1.png" style="--i: 6"  alt="" aria-hidden="true">
+                    <img class="gallery-card" src="images/gallery2.png" style="--i: 7"  alt="" aria-hidden="true">
+                    <img class="gallery-card" src="images/gallery3.png" style="--i: 8"  alt="" aria-hidden="true">
+                    <img class="gallery-card" src="images/gallery4.png" style="--i: 9"  alt="" aria-hidden="true">
+                    <img class="gallery-card" src="images/gallery5.png" style="--i: 10" alt="" aria-hidden="true">
+                    <img class="gallery-card" src="images/gallery6.png" style="--i: 11" alt="" aria-hidden="true">
+                </div>
+            </div>
+            <a href="gallery.html" class="gal-btn">See More</a>
+        </section>
+
+
+        <div class="modal-inquiry">
+            <div class="inquiry">
+                <button type="button" class="inq-close" id="inqClose" aria-label="Close inquiry">&times;</button>
+                <p class="inq">Inquiry</p>
+                <p class="inq-def">Do you have a question in mind? HulamCam will cater your inquiry as early as possible.</p>
+                <form class="contents" id="inquiryForm">
+                    <div class="email">
+                        <label class="form-label" for="email_acc">Email address</label>
+                        <input type="email" id="email_acc" placeholder="name@example.com" required>
+                    </div>
+                    <div class="description">
+                        <label class="form-label" for="description">Inquiries</label>
+                        <textarea id="description" placeholder="Description" required></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
     </main>
 
     <footer>
         <address>
             © 2026 HulamCam-Photo&Film. All rights reserved.<br>
             Contact the developer at <a href="mailto:ivankientpurol@gmail.com">ivankientpurol@gmail.com</a> <br>
-            Visit our Facebook Page <a href="https://www.facebook.com/people/HulamCam-PhotoFilm/61592837828813/">HulamCam - Photo&Film</a> <br>
             Developer, Ivan Kient Purol
         </address>
+        <img class="footerIMG" src="images/footer.png">
+        
     </footer>
 </body>
 </html>

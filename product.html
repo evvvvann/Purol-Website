@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
+    <title>HulamCam</title>
+    <!-- fonts based on my previous practice -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <img id="Logo" src="images/HulamCam Logo.png" alt="HulamCam Logo">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#Offer">Price List</a>
+            <a href="index.html#BookSched">Book&Timeline</a>
+            <a href="index.html#Gallery">Gallery</a>
+            <a id="inq-btn" href="#">Inquiry</a>
+        </nav>
+
+        <div id="sideNav">
+            <p>What We Offer</p>
+            <hr>
+            <div class="video">
+                <img class="starring star1" src="images/star.png">
+                <a href="#vid">Videography</a>
+            </div>
+            <div class="photo">
+                <img class="starring star2" src="images/star.png">
+                <a href="#List">Photography</a>
+            </div>
+            <div class="renting">
+                <img class="starring star3" src="images/star.png">
+                <a href="#gear">Gear Rent</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="vid">
+            <p>Videography Price List</p>
+            <div id="vidList">
+                <div id="reel">
+                    <h3>Reel Style</h3>
+                    <p>30sec - 1min video</p>
+                    <img src="products/Reel.png">
+                    <p class="text"><strong>Php 500.00 - Php 1500.00</strong></p>
+                    <p>PHP 500.00 - 1hr and 30min event</p>
+                    <p>PHP 1000.00 - half day event</p>
+                    <p>PHP 1500.00 - whole day event</p>
+                </div>
+                <div id="highlight">
+                    <h3>Highlights</h3>
+                    <p id="min">1min - 3min video</p>
+                    <img src="products/Highlights.png">
+                    <p class="text"><strong>Php 500.00 - Php 1500.00</strong></p>
+                    <p>PHP 500.00 - 1hr and 30min event</p>
+                    <p>PHP 1000.00 - half day event</p>
+                    <p>PHP 1500.00 - whole day event</p>
+                </div>
+                <div id="info">
+                    <h3>Additonal Information</h3>
+                    <p>This package includes the video and editing process only, no photos included unless requested by the client for an additional amount.</p>
+                    <br>
+                    <p>Transportation fee will be covered by the client if the photoshoot is beyond CMU and Dologon.</p>
+                </div>
+            </div>
+        </section>
+        <section id="List">
+            <p>Photography Price List</p>
+            <div id="photoList">
+                <div id="indi">
+                    <h3>Individual</h3>
+                    <img src="images/gallery6.png">
+                    <p class="indiv text"><strong>Php 450.00</strong></p>
+                    <p>Individual pictorial session runtime is 1 hour to 1 hour and 30 minutes.</p>
+                </div>
+                <div id="group">
+                    <h3>Group</h3>
+                    <img src="images/gallery7.png">
+                    <p class="group text"><strong>Php 250.00</strong> per person</p>
+                    <p>Group pictorial session runtime is 1 hour to 1 hour and 30 minutes.</p>
+                </div>
+                <div id="event">
+                    <h3>Event Coverage</h3>
+                    <img src="images/gallery8.png">
+                    <p class="group text"><strong>Php 1500.00</strong> half day<br><strong>Php 3000.00</strong> whole day</p>
+                    <p>Event coverage session runtime: halfday & whole day.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gear">
+            <p>Gear Rent</p>
+            <h4>Camera</h4>
+            <div id="cam">
+                <div class="container">
+                    <h3>Sony ZV-E10</h3>
+                    <img class="pics" src="products/Sony ZV-E10.png">
+                    <p>Php 600/day</p>
+                </div>
+                <div class="container">
+                    <h3>Sony A6000</h3>
+                    <img class="pics" src="products/Sony A6000.png">
+                    <p>Php 550/day</p>
+                </div>
+                <div class="container">
+                    <h3>Canon 700D</h3>
+                    <img class="pics" src="products/Canon 700D.png">
+                    <p>Php 500/day</p>
+                </div>
+                <div class="container">
+                    <h3>Nikon D5200</h3>
+                    <img class="pics" src="products/Nikon D5200.png">
+                    <p>Php 500/day</p>
+                </div>
+            </div>
+
+            <h4>Action & Pocket Cameras</h4>
+            <div id="action">
+                <div class="container">
+                    <h3>DJI Osmo Pocket 2</h3>
+                    <img class="osmo" src="products/DJI Osmo Pocket 2.png">
+                    <p>Php 400/day</p>
+                </div>
+                <div class="container">
+                    <h3>Insta360 X3</h3>
+                    <img class="insta" src="products/Insta360 X3.png">
+                    <p>Php 400/day</p>
+                </div>
+                <div class="container">
+                    <h3>DJI Action 3</h3>
+                    <img class="dji3" src="products/DJI Action 3.png">
+                    <p>Php 400/day</p>
+                </div>
+            </div>
+
+            <h4>Lenses</h4>
+            <div id="lenses">
+                <div class="container">
+                    <h3>Sony 18-105mm f4 G OSS</h3>
+                    <img class="sony18" src="products/Sony 18.png">
+                    <p>Php 300/day</p>
+                </div>
+                <div class="container">
+                    <h3>Sigma 30mm f1.4 + VND Filter</h3>
+                    <img class="sigma30" src="products/Sigma.png">
+                    <p>Php 200/day</p>
+                </div>
+                <div class="container">
+                    <h3>Nikon 70-300mm f4.5-5.6 ED VR</h3>
+                    <img class="nikon70" src="products/Nikon 70-300mm.png">
+                    <p>Php 200/day</p>
+                </div>
+            </div>
+
+            <h4>Tripods</h4>
+            <div id="tripods">
+                <div class="container">
+                    <h3>Octopus Tripod</h3>
+                    <img class="octopus" src="products/Octopus Tripod.png">
+                    <p>Php 150/day</p>
+                </div>
+                <div class="container">
+                    <h3>Generic Tripod</h3>
+                    <img class="generic" src="products/Generic Tripod.png">
+                    <p>Php 150/day</p>
+                </div>
+                <div class="container">
+                    <h3>SmallRig Tripod</h3>
+                    <img class="smallrig" src="products/SmallRig Tripod.png">
+                    <p>Php 250/day</p>
+                </div>
+                <div class="container">
+                    <h3>Ulanzi Studio Tripod</h3>
+                    <img class="ulanzi" src="products/Ulanzi Studio Tripod.png">
+                    <p>Php 300/day</p>
+                </div>
+            </div>
+
+            <h4>Lighting, Audio &amp; Accessories</h4>
+            <div id="accessories">
+                <div class="container">
+                    <h3>Ziditech Studio Light</h3>
+                    <img class="ziditech" src="products/Ziditech Studio Light.png" alt="Ziditech Studio Light">
+                    <p>Php 300/day</p>
+                </div>
+                <div class="container">
+                    <h3>Portable LED Panel</h3>
+                    <img class="ledpanel" src="products/Portable LED Panel.png" alt="Portable LED Panel">
+                    <p>Php 100/day</p>
+                </div>
+                <div class="container">
+                    <h3>Wireless Microphone</h3>
+                    <img class="wireless" src="products/Wireless Microphone.png" alt="Wireless Microphone">
+                    <p>Php 200/day</p>
+                </div>
+                <div class="container">
+                    <h3>Shotgun Microphone</h3>
+                    <img class="shotgun" src="products/Shotgun Microphone.png" alt="Shotgun Microphone">
+                    <p>Php 300/day</p>
+                </div>
+                <div class="container">
+                    <h3>Viltrox Monitor</h3>
+                    <img class="viltrox" src="products/Viltrox Monitor.png" alt="Viltrox Monitor">
+                    <p>Php 250/day</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ProductFooter">
+        <address>
+            © 2026 HulamCam-Photo&Film. All rights reserved.<br>
+            Contact the developer at <a href="mailto:ivankientpurol@gmail.com">ivankientpurol@gmail.com</a> <br>
+            Developer, Ivan Kient Purol
+        </address>
+        <img class="prodfooterIMG" src="images/footer.png">
+        
+    </footer>
+</body>
+</html>
