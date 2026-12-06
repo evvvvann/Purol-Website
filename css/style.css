@@ -828,7 +828,7 @@ nav a:hover {
 
 
 
-/* ---------- GALLERY (3D rotating ring) ---------- */
+/* ---------- GALLERY (Ang 3D Carousel) ---------- */
 
 .gallery-scene,
 .gallery-ring {
@@ -836,12 +836,11 @@ nav a:hover {
 }
 
 .gallery-scene {
-    overflow: hidden;                 /* prevent scrollbars */
-    perspective: 35em;                /* smaller = more extreme 3D */
+    overflow: hidden;           
+    perspective: 35em;        
     padding: 4em 0;
     
 
-    /* lateral fade on both sides */
     --grad: linear-gradient(90deg, red, #0000 20% 80%, red);
     mask: linear-gradient(red 0 0) subtract,
           var(--grad) intersect,
@@ -859,15 +858,15 @@ nav a:hover {
 }
 
 .gallery-card {
-    --w: 17.5em;                      /* card width, change as you like */
-    --ba: 1turn / var(--n);           /* angle of one card */
+    --w: 17.5em;            
+    --ba: 1turn / var(--n);        
 
-    grid-area: 1 / 1;                 /* stack all cards in one grid cell */
+    grid-area: 1 / 1;   
     width: var(--w);
     aspect-ratio: 7 / 10;
     object-fit: cover;
     border-radius: 1.5em;
-    backface-visibility: hidden;      /* hide the backs of cards */
+    backface-visibility: hidden; 
 
     transform:
         rotateY(calc(var(--i) * var(--ba)))
@@ -1383,14 +1382,7 @@ address a {
 
 
 
-
-
-
-
-/* Gallery Section Displays */
-
-
-/* ---------- GALLERY SECTION ---------- */
+/* ---------- GALLERY SECTION DISPLAYZ ---------- */
 
 
 #galcol {
@@ -1692,4 +1684,402 @@ address a {
     background-color: #f5e7ce;
     color: #973a0c;
     transform: translateY(-3px);
+}
+
+/* Adjusting Flexibilty para sa mobile */
+
+@media (max-width: 768px) {
+
+    body { overflow-x: hidden; }
+
+    header {
+        top: 8px;
+        padding: 0 8px;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    #Logo {
+        position: static;
+        height: 38px;
+        flex-shrink: 0;
+    }
+
+    .menu-btn {
+        display: block;
+        background: #973a0c;
+        color: #e2d4d1;
+        border: none;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-left: 0;
+        padding: 8px;
+        min-width: 170px;
+        border-radius: 20px;
+        font-size: 15px;
+        box-shadow: 0 4px 12px rgba(58, 10, 2, 0.4);
+    }
+
+    nav.open { display: flex; }
+
+    nav a { padding: 10px 14px; border-radius: 12px; }
+    nav a:hover { background: rgba(226, 212, 209, 0.15); }
+
+    /* ---------- home: hero ---------- */
+    #headline {
+        min-height: 100svh;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    #headline h1 {
+        font-size: clamp(2.75rem, 15vw, 5rem);
+    }
+
+    /* ---------- home: about ---------- */
+    .allaboutus {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        padding-bottom: 20px;
+    }
+
+    #AboutUs {
+        align-items: flex-start;
+        text-align: left;
+        text-align-last: left;
+        padding: 30px 20px 10px;
+    }
+
+    #AboutUs p {
+        margin-right: 0;
+    }
+
+    #Socials {
+        margin-right: 0;
+        flex-wrap: wrap;
+    }
+
+    .bgLogo {
+        width: 280px;
+        top: -10px;
+        left: -60px;
+    }
+
+    .aboutIMG {
+        height: 240px;
+        right: 0;
+        margin: 0 auto;
+        mask-image: none;
+    }
+
+    /* ---------- home: offer part ---------- */
+    #Offer {
+        margin: 100px 0;
+        overflow-x: hidden;
+    }
+
+    #Offer p {
+        font-size: 2em;
+    }
+
+    #Offer:has(.box1:hover) .star,
+    #Offer:has(.box2:hover) .star,
+    #Offer:has(.box3:hover) .star {
+        transform: none;
+    }
+
+    #offering {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 20px;
+        width: 100%;
+        padding: 0 16px;
+    }
+
+    .box {
+        width: min(350px, 100%);
+        height: 480px;
+        max-height: none;
+    }
+
+    .box p {
+        font-size: 2.2em;
+    }
+
+    .pic {
+        width: min(270px, 80%);
+    }
+
+    .rent {
+        width: 100%;
+    }
+
+    .box:hover,
+    .box:hover ~ .box,
+    .box:has(~ .box:hover) {
+        transform: none;
+    }
+
+    /* ---------- home: timeline & booking ---------- */
+    #BookSched {
+        padding: 20px 16px 40px;
+    }
+
+    .booking {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 20px;
+    }
+
+    .calendar {
+        width: 100%;
+        padding: 24px 12px;
+    }
+
+    .calendar:hover {
+        transform: none;
+    }
+
+    .calendar_days {
+        gap: 8px 2px;
+        font-size: 0.9em;
+    }
+
+    .details {
+        flex: none;
+        width: 100%;
+        height: 320px;
+        padding: 20px;
+    }
+
+    .all_schedules {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: 300px;
+        padding: 20px 14px 14px 20px;
+    }
+
+    /* ---------- popups ---------- */
+    .modal_box {
+        width: min(380px, 92vw);
+        padding: 22px 18px;
+    }
+
+    .gear_box {
+        width: min(460px, 92vw);
+    }
+
+    /* ---------- home: 3D gallery carousel ---------- */
+    #Gallery {
+        padding: 40px 0 100px;
+    }
+
+    #Gallery .gallery_text {
+        position: static;
+        padding: 0 20px;
+    }
+
+    .gallery-scene {
+        padding: 2em 0;
+    }
+
+    .gallery-card {
+        --w: 11em;
+    }
+
+    .gal-btn {
+        bottom: 40px;
+    }
+
+    /* ---------- inquiry popup ---------- */
+    .inquiry {
+        width: 92vw;
+        height: auto;
+        padding: 30px 20px;
+    }
+
+    .contents {
+        width: 100%;
+    }
+
+    #email_acc,
+    #description {
+        width: 100%;
+    }
+
+
+
+    /* ---------- product page ---------- */
+    #sideNav {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        background: linear-gradient(90deg, #973a0c, #e9c37c);
+    }
+
+    #sideNav > p,
+    #sideNav hr {
+        display: none;
+    }
+
+    #sideNav div {
+        margin-bottom: 0;
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+
+    #sideNav .starring {
+        transform: none !important;
+    }
+
+    #vid,
+    #List,
+    #gear {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 90px;
+    }
+
+    #gear {
+        padding-bottom: 80px;
+    }
+
+    #vid > p,
+    #List > p,
+    #gear > p {
+        font-size: 2em;
+    }
+
+    #vidList,
+    #photoList {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #reel, #highlight, #info,
+    #indi, #group, #event {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    #min {
+        margin-bottom: 12px;
+    }
+
+    #highlight img {
+        margin-bottom: 0;
+    }
+
+    #indi img,
+    #group img,
+    #event img {
+        width: 100%;
+    }
+
+    #cam, #action, #lenses, #tripods, #accessories {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .ProductFooter {
+        margin-left: 0;
+        padding-bottom: 60px;
+    }
+
+    /* ---------- gallery page ---------- */
+    .gallery-section h2 {
+        font-size: 30px;
+    }
+
+    .gallery-section p {
+        padding: 0 20px 20px;
+    }
+
+    /* ---------- footer ---------- */
+    address,
+    .ProductFooter address {
+        position: static;
+        padding: 24px 16px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ---------- Sa gallery part, para ma adjust ang size sa photo ---------- */
+@media (max-width: 768px) {
+
+    .slider-container {
+        height: 460px;
+    }
+
+    .slider .item:nth-child(1),
+    .slider .item:nth-child(2) {
+        height: calc(100% - 70px);
+    }
+
+    .slider .item:nth-child(-n + 2) img {
+        object-fit: contain;     
+    }
+
+    .slider .item:nth-child(3) {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .slider-nav {
+        bottom: 12px;
+    }
+}
+
+/* ---------- side navigation adjustments of the product list ---------- */
+@media (max-width: 768px) {
+
+    #sideNav {
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #sideNav div {
+        flex: 1 1 0;         
+        min-width: 0;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    #sideNav .starring {
+        height: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    #sideNav .starring {
+        display: none;
+    }
 }

@@ -513,3 +513,22 @@ inquiryForm.addEventListener("submit", e => {
 inquiryModal.addEventListener("click", e => { if (e.target === inquiryModal) closeInquiry(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeInquiry(); });
 document.getElementById("inqClose").addEventListener("click", closeInquiry);
+
+// ---------- mobile menu ----------
+const menuBtn = document.getElementById("menuBtn");
+const mainNav = document.querySelector("header nav");
+
+if (menuBtn && mainNav) {
+    menuBtn.addEventListener("click", () => {
+        const open = mainNav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open);
+    });
+
+    // close the menu after tapping a link
+    mainNav.addEventListener("click", e => {
+        if (e.target.closest("a")) {
+            mainNav.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
